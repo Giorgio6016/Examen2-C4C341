@@ -26,9 +26,6 @@ class Tour extends Model
     }
 
     /**
-     * Salidas del tour (0..*). Composición: se eliminan junto con el tour
-     * (cascadeOnDelete en la migración de salidas).
-     *
      * @return HasMany<Salida, $this>
      */
     public function salidas(): HasMany

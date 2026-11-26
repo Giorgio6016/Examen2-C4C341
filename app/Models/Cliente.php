@@ -15,8 +15,6 @@ class Cliente extends Model
     use HasFactory;
 
     /**
-     * Reservas del cliente (0..*). Asociación bidireccional con Reserva.
-     *
      * @return HasMany<Reserva, $this>
      */
     public function reservas(): HasMany

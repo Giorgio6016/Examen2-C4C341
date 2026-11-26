@@ -8,10 +8,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * Navegabilidad Reserva -> Salida: la salida NO conoce sus reservas,
- * por eso este modelo no define relación hacia Reserva ni ItemReserva.
- */
 #[Fillable(['tour_id', 'guia_id', 'fecha', 'cuposDisponibles'])]
 class Salida extends Model
 {
@@ -30,8 +26,6 @@ class Salida extends Model
     }
 
     /**
-     * Tour al que pertenece (exactamente 1, composición).
-     *
      * @return BelongsTo<Tour, $this>
      */
     public function tour(): BelongsTo
@@ -40,8 +34,6 @@ class Salida extends Model
     }
 
     /**
-     * Guía asignado (0..1).
-     *
      * @return BelongsTo<Guia, $this>
      */
     public function guia(): BelongsTo

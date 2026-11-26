@@ -15,10 +15,6 @@ class CuposInsuficientesException extends DomainException
         );
     }
 
-    /**
-     * Laravel usa este método para convertir la excepción en respuesta HTTP,
-     * así el controlador no necesita try/catch.
-     */
     public function render(): JsonResponse
     {
         return response()->json([

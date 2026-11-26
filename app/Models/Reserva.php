@@ -23,8 +23,6 @@ class Reserva extends Model
     }
 
     /**
-     * Cliente que hizo la reserva (exactamente 1).
-     *
      * @return BelongsTo<Cliente, $this>
      */
     public function cliente(): BelongsTo
@@ -33,8 +31,6 @@ class Reserva extends Model
     }
 
     /**
-     * Salidas reservadas (1..*), con los datos de la clase asociación ItemReserva.
-     *
      * @return BelongsToMany<Salida, $this>
      */
     public function salidas(): BelongsToMany
@@ -46,8 +42,6 @@ class Reserva extends Model
     }
 
     /**
-     * Ítems de la reserva (acceso directo a la clase asociación).
-     *
      * @return HasMany<ItemReserva, $this>
      */
     public function items(): HasMany

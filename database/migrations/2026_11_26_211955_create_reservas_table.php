@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('reservas', function (Blueprint $table) {
             $table->id();
-            // Cada reserva pertenece a exactamente 1 cliente.
             $table->foreignId('cliente_id')->constrained('clientes')->restrictOnDelete();
             $table->date('fecha');
             $table->decimal('total', 10, 2)->default(0);

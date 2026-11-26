@@ -8,9 +8,6 @@ use Illuminate\Http\JsonResponse;
 
 class ReservaController extends Controller
 {
-    /**
-     * Registrar reserva: solo valida (StoreReservaRequest) y delega en ServicioReservas.
-     */
     public function store(StoreReservaRequest $request, ServicioReservas $servicio): JsonResponse
     {
         $reserva = $servicio->reservar(

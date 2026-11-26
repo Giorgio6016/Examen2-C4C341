@@ -8,10 +8,6 @@ use App\Services\ServicioReservas;
 
 mutates(ServicioReservas::class);
 
-// ---------------------------------------------------------------
-// Datos de prueba
-// ---------------------------------------------------------------
-
 function salidaDe(string $tour, float $precio, int $cupos): Salida
 {
     $tour = Tour::factory()->create([
@@ -26,10 +22,6 @@ function salidaDe(string $tour, float $precio, int $cupos): Salida
         'cuposDisponibles' => $cupos,
     ]);
 }
-
-// ---------------------------------------------------------------
-// Pruebas contra el endpoint POST /reservas
-// ---------------------------------------------------------------
 
 test('una reserva válida con dos salidas se registra y descuenta los cupos', function () {
     $cliente = Cliente::factory()->create();
@@ -46,13 +38,11 @@ test('una reserva válida con dos salidas se registra y descuenta los cupos', fu
 
     $respuesta->assertCreated();
 
-    // Se registró una reserva del cliente con el total correcto: 3*45 + 2*30 = 195
     $this->assertDatabaseCount('reservas', 1);
     $reserva = Reserva::first();
     expect($reserva->cliente_id)->toBe($cliente->id)
         ->and((float) $reserva->total)->toBe(195.0);
 
-    // Dos ítems, cada uno con el precio por persona vigente del tour
     $this->assertDatabaseCount('items_reserva', 2);
     $this->assertDatabaseHas('items_reserva', [
         'reserva_id' => $reserva->id,
@@ -67,7 +57,6 @@ test('una reserva válida con dos salidas se registra y descuenta los cupos', fu
         'precioUnitario' => 30.00,
     ]);
 
-    // Se descontaron los cupos de ambas salidas
     expect($canopy->fresh()->cuposDisponibles)->toBe(7)
         ->and($termales->fresh()->cuposDisponibles)->toBe(6);
 });
@@ -87,11 +76,9 @@ test('si la segunda salida no tiene cupos no queda ningún registro y los cupos 
 
     $respuesta->assertUnprocessable();
 
-    // No queda ningún registro
     $this->assertDatabaseCount('reservas', 0);
     $this->assertDatabaseCount('items_reserva', 0);
 
-    // Los cupos de ambas salidas quedan como estaban
     expect($canopy->fresh()->cuposDisponibles)->toBe(10)
         ->and($termales->fresh()->cuposDisponibles)->toBe(1);
 });

@@ -18,7 +18,7 @@ class StoreReservaRequest extends FormRequest
     {
         return [
             'cliente_id' => ['required', 'integer', 'exists:clientes,id'],
-            'items' => ['required', 'array', 'min:1'], // 1..* salidas
+            'items' => ['required', 'array', 'min:1'],
             'items.*.salida_id' => ['required', 'integer', 'distinct', 'exists:salidas,id'],
             'items.*.cantidad_personas' => ['required', 'integer', 'min:1'],
         ];

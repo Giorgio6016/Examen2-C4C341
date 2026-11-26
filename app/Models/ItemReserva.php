@@ -6,9 +6,6 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
-/**
- * Clase asociación entre Reserva y Salida.
- */
 #[Fillable(['reserva_id', 'salida_id', 'cantidadPersonas', 'precioUnitario'])]
 class ItemReserva extends Pivot
 {
